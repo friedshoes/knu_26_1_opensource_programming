@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>나만의 웹사이트</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        nav { background-color: #f4f4f4; padding: 10px; margin-bottom: 20px; border-radius: 5px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #333; font-weight: bold; }
+        nav a:hover { color: #007bff; }
+        .content { padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <!-- 공통 네비게이션 메뉴 -->
+    <nav>
+        <a href="/">🏠 메인홈</a>
+        <a href="/messages">1. 메세지 기능</a>
+        <a href="/food">2. 음식 추천</a>
+        <a href="/school">3. 학교 공지사항</a>
+    </nav>
+
+    <!-- 각 페이지의 내용이 들어갈 자리 -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

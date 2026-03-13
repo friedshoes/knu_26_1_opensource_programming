@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>오늘의 메뉴 추천 🍽️</h2>
+    <p>무엇을 먹을지 고민되시나요?</p>
+    
+    <div style="background-color: #e9ecef; padding: 15px; border-radius: 5px; width: 300px;">
+        <h3>{{ food.restaurant }}</h3>
+        <p><strong>메뉴:</strong> {{ food.menu }}</p>
+        <p><strong>가격:</strong> {{ food.price }}</p>
+    </div>
+    
+    <br>
+    <button onclick="location.reload()">다른 메뉴 추천받기 (새로고침)</button>
+{% endblock %}

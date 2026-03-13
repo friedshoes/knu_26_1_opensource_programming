@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>메세지 게시판</h2>
+    
+    <!-- 글쓰기 폼 -->
+    <form action="/write" method="post" style="margin-bottom: 20px;">
+        <input type="text" name="name" placeholder="이름" required>
+        <input type="text" name="content" placeholder="메세지를 입력하세요" required>
+        <button type="submit">저장</button>
+    </form>
+
+    <hr>
+
+    <!-- 글 목록 보여주기 -->
+    <ul>
+        {% for post in posts %}
+            <li><strong>{{ post[0] }}</strong> : {{ post[1] }}</li>
+        {% else %}
+            <li>아직 등록된 메세지가 없습니다.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
