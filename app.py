@@ -44,7 +44,20 @@ def messages():
     # DB에서 데이터 가져오기
     posts = db.session.query(Board.name, Board.content).all()
     # messages.html 화면 띄워주면서 글 목록(posts) 전달하기
-    return render_template('messages.html', posts=posts)
+    return render_template('messages.html', posts=posts, keyword='')
+
+
+# --- [기능] 메세지 검색하기 ---
+@app.route('/messages/search')
+def search_messages():
+    keyword = request.args.get('keyword', '').strip()
+
+    query = db.session.query(Board.name, Board.content)
+    if keyword:
+        query = query.filter(Board.content.contains(keyword))
+
+    posts = query.all()
+    return render_template('messages.html', posts=posts, keyword=keyword)
 
 
 # --- [기능] 메세지 글 저장하기 ---

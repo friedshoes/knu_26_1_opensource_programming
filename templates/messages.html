@@ -2,6 +2,13 @@
 
 {% block content %}
     <h2>메세지 게시판</h2>
+
+    <!-- 검색 폼 -->
+    <form action="/messages/search" method="get" style="margin-bottom: 12px;">
+        <input type="text" name="keyword" placeholder="검색어를 입력하세요" value="{{ keyword }}">
+        <button type="submit">검색</button>
+        <a href="/messages" style="margin-left: 8px;">전체보기</a>
+    </form>
     
     <!-- 글쓰기 폼 -->
     <form action="/write" method="post" style="margin-bottom: 20px;">
